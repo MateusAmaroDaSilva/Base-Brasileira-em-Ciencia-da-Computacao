@@ -69,6 +69,7 @@ export function useSearch() {
           options,
           page,
           limit,
+          signal: abortRef.current.signal,
         })
 
         setState((prev) => ({

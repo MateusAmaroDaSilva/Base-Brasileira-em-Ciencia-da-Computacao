@@ -8,6 +8,7 @@ interface SearchParams {
   options?: FilterSearchOptions
   page: number
   limit: number
+  signal?: AbortSignal
 }
 
 export async function searchArticles(params: SearchParams): Promise<SearchResponse> {
@@ -44,7 +45,7 @@ export async function searchArticles(params: SearchParams): Promise<SearchRespon
     if (options.article_types.length > 0) body.article_types = options.article_types
   }
 
-  const { data } = await apiClient.post<SearchResponse>(endpoint, body)
+  const { data } = await apiClient.post<SearchResponse>(endpoint, body, { signal: params.signal })
   return data
 }
 
